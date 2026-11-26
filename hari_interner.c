@@ -1,4 +1,5 @@
 #include "hari.h"
+#include "stb_ds.h"
 
 #define POOL_ARRAY_SIZE 10u
 

@@ -8,8 +8,6 @@
 #include <string.h>
 #include <time.h>
 
-#include "stb_ds.h"
-
 #define DBG_MAX_FORMATTED_STRING_SIZE 8096
 static char dbg_formatted_string[DBG_MAX_FORMATTED_STRING_SIZE];
 static char dbg_todo_string[DBG_MAX_FORMATTED_STRING_SIZE];
@@ -34,7 +32,7 @@ static char dbg_todo_string[DBG_MAX_FORMATTED_STRING_SIZE];
 #define HARI_MIN(a, b) (((a) < (b)) ? (a) : (b))
 #endif
 
-#define __fmt(...)                                                                                                     \
+#define __hari_fmt(...)                                                                                                \
     do {                                                                                                               \
         snprintf(dbg_formatted_string, DBG_MAX_FORMATTED_STRING_SIZE, __VA_ARGS__);                                    \
     } while (0)
@@ -43,6 +41,8 @@ static char dbg_todo_string[DBG_MAX_FORMATTED_STRING_SIZE];
     do {                                                                                                               \
     } while (0)
 
+// @Interface(yousef): this could very easily cause a name collision.
+// A flag to enable short names would be good.
 #define panic(...)                                                                                                     \
     do {                                                                                                               \
         snprintf(dbg_formatted_string, DBG_MAX_FORMATTED_STRING_SIZE, __VA_ARGS__);                                    \
@@ -64,7 +64,7 @@ static char dbg_todo_string[DBG_MAX_FORMATTED_STRING_SIZE];
         printf("[DEBUG] %s (File=%s, Line=%d).\n", dbg_formatted_string, __FILE__, __LINE__);                          \
     } while (0)
 
-#if defined(DEBUG_LOG)
+#if DEBUG_LOG
 #define dbg(...) __dbg_at_line(__VA_ARGS__)
 #else
 #define dbg(...) __hari_nop(__VA_ARGS__)
@@ -84,7 +84,7 @@ static char dbg_todo_string[DBG_MAX_FORMATTED_STRING_SIZE];
 #elif defined(__clang__) || defined(__GNUC__)
 #define hari_unreachable() __builtin_unreachable()
 #else
-#define hari_unreachable() ((void)0)
+#error "Unknown toolchain. Replace this line with the correct unreachable intrinsic (e.g. MSVC __assume(0))."
 #endif
 
 #endif
